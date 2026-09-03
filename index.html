@@ -1,581 +1,114 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Aminath Zahir — Senior Lecturer in Teaching, Research and Academic Development at The Maldives National University.">
-  <title>Aminath Zahir | Senior Lecturer — The Maldives National University</title>
-  <style>
-    :root {
-      --ink: #172033;
-      --muted: #526079;
-      --page: #f4f7fb;
-      --surface: #ffffff;
-      --primary: #173a5e;
-      --primary-dark: #102a46;
-      --accent: #f2bd4f;
-      --line: #d7dfeb;
-      --focus: #d97706;
-      --radius: 14px;
-      --shadow: 0 14px 34px rgba(16, 42, 70, .10);
-      --max: 70rem;
-    }
 
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      color: var(--ink);
-      background: var(--page);
-      font-family: Arial, Helvetica, sans-serif;
-      font-size: 1rem;
-      line-height: 1.65;
-    }
-    a { color: var(--primary); text-underline-offset: .2em; }
-    a:hover { text-decoration-thickness: .16em; }
-    a:focus-visible {
-      outline: 3px solid var(--focus);
-      outline-offset: 4px;
-      border-radius: 3px;
-    }
-    h1, h2, h3 { line-height: 1.18; margin-top: 0; }
-    h1 {
-      max-width: 13ch;
-      margin-bottom: .5rem;
-      font-size: clamp(2.4rem, 6vw, 4.8rem);
-      letter-spacing: -.04em;
-    }
-    h2 {
-      font-size: clamp(1.8rem, 4vw, 2.6rem);
-      color: var(--primary-dark);
-    }
-    h3 {
-      margin-bottom: .45rem;
-      font-size: 1.15rem;
-      color: var(--primary-dark);
-    }
-    p { margin-top: 0; }
-    .container {
-      width: min(calc(100% - 2rem), var(--max));
-      margin-inline: auto;
-    }
-    .skip-link {
-      position: fixed;
-      z-index: 20;
-      top: .75rem;
-      left: .75rem;
-      padding: .7rem 1rem;
-      color: #fff;
-      background: #000;
-      transform: translateY(-180%);
-    }
-    .skip-link:focus { transform: translateY(0); }
+### 1. Add this CSS inside your `<style>` section
 
-    .site-header {
-      color: #fff;
-      background: var(--primary-dark);
-      border-bottom: 4px solid var(--accent);
-    }
-    .site-header-inner {
-      min-height: 4.6rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-    }
-    .brand {
-      display: grid;
-      width: 2.7rem;
-      height: 2.7rem;
-      place-items: center;
-      color: var(--primary-dark);
-      background: var(--accent);
-      border-radius: 8px;
-      font-weight: 800;
-      text-decoration: none;
-    }
-    nav ul {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: flex-end;
-      gap: .35rem 1.1rem;
-      margin: 0;
-      padding: 0;
-      list-style: none;
-    }
-    nav a {
-      color: #fff;
-      font-weight: 700;
-      text-decoration: none;
-    }
+```css
+.social-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .65rem;
+  margin-top: 1rem;
+}
 
-    main:focus { outline: none; }
-    .hero {
-      color: #fff;
-      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
-    }
-    .hero-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1.45fr) minmax(16rem, .55fr);
-      gap: 3rem;
-      align-items: center;
-      padding-block: clamp(3.5rem, 8vw, 6.5rem);
-    }
-    .eyebrow {
-      margin-bottom: .75rem;
-      font-size: .8rem;
-      font-weight: 800;
-      letter-spacing: .1em;
-      text-transform: uppercase;
-      color: var(--primary);
-    }
-    .hero .eyebrow,
-    .contact-panel .eyebrow {
-      color: var(--accent);
-    }
-    .role {
-      margin-bottom: 1rem;
-      font-size: clamp(1.15rem, 3vw, 1.5rem);
-      font-weight: 700;
-    }
-    .intro {
-      max-width: 42rem;
-      color: #e4edf7;
-      font-size: 1.08rem;
-    }
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: .75rem;
-      margin-top: 1.6rem;
-    }
-    .button {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 2.8rem;
-      padding: .65rem 1rem;
-      border: 2px solid var(--accent);
-      border-radius: 8px;
-      font-weight: 800;
-      text-decoration: none;
-    }
-    .button-primary {
-      color: var(--primary-dark);
-      background: var(--accent);
-    }
-    .button-secondary {
-      color: #fff;
-      background: transparent;
-    }
-    .profile-card {
-      padding: 1.5rem;
-      color: var(--ink);
-      background: var(--surface);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-    }
-    .facts {
-      display: grid;
-      gap: .7rem;
-      margin: 0;
-      padding: 0;
-      list-style: none;
-    }
-    .facts strong {
-      display: block;
-      color: var(--primary-dark);
-    }
+.social-button {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  min-height: 2.7rem;
+  padding: .55rem .85rem;
+  color: #fff;
+  background: transparent;
+  border: 2px solid var(--accent);
+  border-radius: 8px;
+  font-weight: 800;
+  text-decoration: none;
+  transition: background .2s ease, color .2s ease, transform .2s ease;
+}
 
-    .content-section {
-      padding-block: clamp(3.2rem, 7vw, 5rem);
-      scroll-margin-top: 1rem;
-    }
-    .content-section + .content-section {
-      border-top: 1px solid var(--line);
-    }
-    .section-heading {
-      max-width: 46rem;
-      margin-bottom: 2rem;
-    }
-    .section-heading p { color: var(--muted); }
-    .two-column,
-    .card-grid {
-      display: grid;
-      gap: 1rem;
-    }
-    .two-column {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-    .card-grid {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-    .card {
-      padding: 1.35rem;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-top: 4px solid var(--primary);
-      border-radius: var(--radius);
-      box-shadow: 0 8px 22px rgba(16, 42, 70, .05);
-    }
-    .card p {
-      margin-bottom: 0;
-      color: var(--muted);
-    }
-    .publication {
-      height: 100%;
-    }
-    .publication a {
-      display: inline-block;
-      margin-top: 1rem;
-      font-weight: 700;
-    }
-    .tag-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: .55rem;
-      margin: 1.4rem 0 0;
-      padding: 0;
-      list-style: none;
-    }
-    .tag-list li {
-      padding: .35rem .7rem;
-      color: var(--primary-dark);
-      background: #e6edf5;
-      border-radius: 999px;
-      font-weight: 700;
-    }
-    .contact-panel {
-      display: grid;
-      grid-template-columns: 1.3fr .7fr;
-      gap: 2rem;
-      align-items: center;
-      padding: clamp(1.5rem, 5vw, 2.6rem);
-      color: #fff;
-      background: var(--primary-dark);
-      border-radius: var(--radius);
-    }
-    .contact-panel h2 { color: #fff; }
-    .contact-panel p { color: #dce8f4; }
-    address { font-style: normal; }
-    address a {
-      color: #fff;
-      font-weight: 800;
-    }
-    .site-footer {
-      padding-block: 2rem;
-      color: #dce8f4;
-      background: #0b2035;
-    }
-    .site-footer p { margin: 0; }
+.social-button:hover {
+  color: var(--primary-dark);
+  background: var(--accent);
+  text-decoration: none;
+  transform: translateY(-2px);
+}
 
-    @media (max-width: 48rem) {
-      html { scroll-behavior: auto; }
-      .site-header-inner {
-        align-items: flex-start;
-        flex-direction: column;
-        padding-block: .85rem;
-      }
-      nav ul { justify-content: flex-start; }
-      .hero-grid,
-      .two-column,
-      .card-grid,
-      .contact-panel {
-        grid-template-columns: 1fr;
-      }
-      .hero-grid { gap: 2rem; }
-      .profile-card { max-width: 26rem; }
-    }
+.social-icon {
+  width: 1.2rem;
+  height: 1.2rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+}
 
-    @media (prefers-reduced-motion: reduce) {
-      * { scroll-behavior: auto !important; }
-    }
-  </style>
-</head>
-<body>
-  <a class="skip-link" href="#main-content">Skip to main content</a>
+@media (prefers-reduced-motion: reduce) {
+  .social-button {
+    transition: none;
+  }
 
-  <header class="site-header">
-    <div class="container site-header-inner">
-      <a class="brand" href="#top" aria-label="Aminath Zahir profile home">AZ</a>
-      <nav aria-label="Primary navigation">
-        <ul>
-          <li><a href="#qualifications">Qualifications</a></li>
-          <li><a href="#publications">Publications</a></li>
-          <li><a href="#research">Research Projects</a></li>
-          <li><a href="#teaching">Teaching Areas</a></li>
-          <li><a href="#contact">Contact</a></li>
-        </ul>
-      </nav>
+  .social-button:hover {
+    transform: none;
+  }
+}
+```
+
+### 2. Replace your current Contact section with this
+
+```html
+<section class="content-section" id="contact" aria-labelledby="contact-title">
+  <div class="container contact-panel">
+    <div>
+      <p class="eyebrow">Contact</p>
+      <h2 id="contact-title">Academic and professional enquiries</h2>
+      <p>
+        For academic and professional enquiries, I can be contacted at
+        the professional email below.
+      </p>
     </div>
-  </header>
 
-  <main id="main-content" tabindex="-1">
-    <section class="hero" id="top" aria-labelledby="profile-name">
-      <div class="container hero-grid">
-        <div>
-          <p class="eyebrow">Professional Profile</p>
-          <h1 id="profile-name">Aminath Zahir</h1>
-          <p class="role">Senior Lecturer in Teaching, Research and Academic Development</p>
-          <p class="intro">
-            I am Aminath Zahir, a Senior Lecturer at the Faculty of Arts,
-            The Maldives National University. My professional focus is teaching,
-            research, and academic development. My academic and research interests
-            include Dhivehi language and grammar, sociolinguistics, research methods,
-            Maldivian history, and the relationship between language, culture,
-            politics, and identity.
-          </p>
-          <div class="actions">
-            <a class="button button-primary" href="#publications">View publications</a>
-            <a class="button button-secondary" href="#contact">Contact me</a>
-          </div>
-        </div>
+    <address>
+      <p>
+        <a href="mailto:aminath.zahir@mnu.edu.mv">
+          aminath.zahir@mnu.edu.mv
+        </a>
+      </p>
 
-        <aside class="profile-card" aria-label="Profile summary">
-          <ul class="facts">
-            <li>
-              <strong>Role</strong>
-              Senior Lecturer
-            </li>
-            <li>
-              <strong>Organization</strong>
-              The Maldives National University
-            </li>
-            <li>
-              <strong>Professional Focus</strong>
-              Teaching, Research &amp; Academic Development
-            </li>
-          </ul>
-        </aside>
+      <div class="social-links" aria-label="Social media profiles">
+
+        <a
+          class="social-button"
+          href="https://www.facebook.com/share/1BqdWm2ixj/"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Facebook profile"
+        >
+          <span class="social-icon" aria-hidden="true">f</span>
+          Facebook
+        </a>
+
+        <a
+          class="social-button"
+          href="https://www.linkedin.com/me?trk=p_mwlite_profile_view-secondary_nav"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="LinkedIn profile"
+        >
+          <span class="social-icon" aria-hidden="true">in</span>
+          LinkedIn
+        </a>
+
+        <a
+          class="social-button"
+          href="https://youtube.com/@aminathzahir2425?si=-7ZHqlwh0mgeP8ZD"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="YouTube channel"
+        >
+          <span class="social-icon" aria-hidden="true">▶</span>
+          YouTube
+        </a>
+
       </div>
-    </section>
-
-    <section class="content-section" id="qualifications" aria-labelledby="qualifications-title">
-      <div class="container">
-        <div class="section-heading">
-          <p class="eyebrow">Qualifications</p>
-          <h2 id="qualifications-title">Academic qualifications</h2>
-          <p>
-            I am a Senior Lecturer at the Faculty of Arts, The Maldives National
-            University, with extensive experience in teaching, research,
-            curriculum development, and academic leadership.
-          </p>
-        </div>
-
-        <div class="card-grid">
-          <article class="card">
-            <h3>Ph.D.</h3>
-            <p>Ph.D. in Applied Linguistics from The Maldives National University.</p>
-          </article>
-
-          <article class="card">
-            <h3>Master’s degree</h3>
-            <p>Master’s degree in Dhivehi Language and Culture.</p>
-          </article>
-
-          <article class="card">
-            <h3>Bachelor’s degree</h3>
-            <p>Bachelor’s degree in Dhivehi Language.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="content-section" id="publications" aria-labelledby="publications-title">
-      <div class="container">
-        <div class="section-heading">
-          <p class="eyebrow">Publications</p>
-          <h2 id="publications-title">Selected publications</h2>
-          <p>Peer-reviewed journal articles as principal author and co-author.</p>
-        </div>
-
-        <div class="two-column">
-          <article class="card publication">
-            <h3>Principal Author</h3>
-            <p>
-              Zahir, A., &amp; Riyaz, A. (2024). Expanding and updating the
-              Dhivehi language corpus: Challenges and issues. The Maldives
-              National Journal of Research, 12(Special Issue), 99–123.
-            </p>
-            <a href="https://doi.org/10.62338/ta60f413">View article DOI</a>
-          </article>
-
-          <article class="card publication">
-            <h3>Principal Author</h3>
-            <p>
-              Zahir, A., Riyaz, A., &amp; Moosa, D. (2023). Preserving Dhivehi:
-              Navigating language attrition among Maldivian children – A
-              stakeholder perspective. Maldives National Journal of Research,
-              11(Special Issue), 135–159.
-            </p>
-            <a href="https://doi.org/10.62338/rkc6q957">View article DOI</a>
-          </article>
-
-          <article class="card publication">
-            <h3>Principal Author</h3>
-            <p>
-              Zahir, A. (2018). Code switching in TV programs. Maldives
-              National Journal of Research, 1(1), 70–84.
-            </p>
-            <a href="https://doi.org/10.62338/eh5qwg86">View article DOI</a>
-          </article>
-
-          <article class="card publication">
-            <h3>Principal Author</h3>
-            <p>
-              Zahir, A. (2015). Tense and aspect in Dhivehi language:
-              A linguistic analysis. Maldives National Journal of Research,
-              3(1), 76–9.
-            </p>
-            <a href="https://doi.org/10.62338/f989g471">View article DOI</a>
-          </article>
-
-          <article class="card publication">
-            <h3>Principal Author</h3>
-            <p>
-              Zahir, A., &amp; Riyaz, A. English in the Maldives: Effects of
-              Dhivehi Identity &amp; Dhivehi Language Policy. Currently under
-              publication with MNJR; peer review completed and revisions in progress.
-            </p>
-          </article>
-
-          <article class="card publication">
-            <h3>Co-Author</h3>
-            <p>
-              Riyaz, A., Zahir, A., &amp; Ibrahim, Z. (2025). Language Decay:
-              A Qualitative Study of Challenges in Intergenerational Transmission
-              of Dhivehi. Maldives National Journal of Research, 13(Special Issue),
-              110–137.
-            </p>
-            <a href="https://doi.org/10.62338/qq6xrb95">View article DOI</a>
-          </article>
-
-          <article class="card publication">
-            <h3>Co-Author</h3>
-            <p>
-              Riyaz, A., Zahir, A., &amp; Ibrahim, Z. (2023). Unravelling the
-              Forces Behind Language Endangerment: An Overview of Dhivehi Language
-              Loss and Preservation Strategies. 11(2), 89–95.
-            </p>
-            <a href="https://doi.org/10.62338/06c3bp97">View article DOI</a>
-          </article>
-
-          <article class="card publication">
-            <h3>Co-Author</h3>
-            <p>
-              Maxwell, T. W., Mohamed, M., Mohamed, N., Naseer, B., Nasheeda, A.,
-              &amp; Zahir, A. (2015). Becoming and being academic women:
-              Perspectives from the Maldives. Cogent Education, 2.
-            </p>
-            <a href="https://doi.org/10.1080/2331186X.2015.1121062">View article DOI</a>
-          </article>
-
-          <article class="card publication">
-            <h3>Co-Author</h3>
-            <p>
-              Maxwell, T. W., Mohamed, M., Mohamed, N., Naseer, B., Nasheeda, A.,
-              &amp; Zahir, A. (2015). Becoming and being academic women:
-              Perspectives from the Maldives. Cogent Education, 2.
-            </p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="content-section" id="research" aria-labelledby="research-title">
-      <div class="container">
-        <div class="section-heading">
-          <p class="eyebrow">Research Projects</p>
-          <h2 id="research-title">Research projects</h2>
-        </div>
-
-        <div class="two-column">
-          <article class="card">
-            <h3>Principal Investigator</h3>
-            <p>
-              <strong>Dhivehi Language Children’s Glossary Project</strong> —
-              A collaborative project with Dr. Aminath Riyza. Funded through
-              MNU Research Grant 2022. Completion targeted for December 2026.
-            </p>
-          </article>
-
-          <article class="card">
-            <h3>Principal Investigator</h3>
-            <p>
-              <strong>Do Addu people speak a dialect or their own language?
-              Opinions of the people regarding the status of Addu and standard
-              Dhivehi</strong> — Maldives National University Research Grant
-              (2018–2019).
-            </p>
-          </article>
-
-          <article class="card">
-            <h3>Co-Investigator</h3>
-            <p>
-              <strong>Bilingual and bicultural identity development in adolescents</strong>
-              — Maldives National University Research Grant (2015–2016).
-            </p>
-          </article>
-
-          <article class="card">
-            <h3>Co-Investigator</h3>
-            <p>
-              <strong>Teacher feedback on student writing in L1 and L2 classrooms</strong>
-              — Maldives National University Research Grant (2016–2017).
-            </p>
-          </article>
-
-          <article class="card">
-            <h3>Co-Investigator</h3>
-            <p>
-              <strong>Role of academic women in the Maldives</strong> —
-              (2014–2015).
-            </p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="content-section" id="teaching" aria-labelledby="teaching-title">
-      <div class="container">
-        <div class="section-heading">
-          <p class="eyebrow">Teaching Areas</p>
-          <h2 id="teaching-title">Teaching areas</h2>
-        </div>
-
-        <ul class="tag-list" aria-label="Teaching areas">
-          <li>Research Methods</li>
-          <li>History</li>
-          <li>Politics, Culture, and Identity</li>
-          <li>Dhivehi Language</li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="content-section" id="contact" aria-labelledby="contact-title">
-      <div class="container contact-panel">
-        <div>
-          <p class="eyebrow">Contact</p>
-          <h2 id="contact-title">Academic and professional enquiries</h2>
-          <p>
-            For academic and professional enquiries, I can be contacted at
-            the professional email below.
-          </p>
-        </div>
-
-        <address>
-          <p>
-            <a href="mailto:aminath.zahir@mnu.edu.mv">aminath.zahir@mnu.edu.mv</a>
-          </p>
-        </address>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container">
-      <p>Aminath Zahir — The Maldives National University</p>
-    </div>
-  </footer>
-</body>
-</html>
+    </address>
+  </div>
+</section>
+```
