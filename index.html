@@ -133,16 +133,6 @@
     .contact-panel .eyebrow {
       color: var(--accent);
     }
-    .profile-picture {
-      display: block;
-      width: 8rem;
-      height: 8rem;
-      margin: 0 auto 1.25rem 0;
-      object-fit: cover;
-      border: 4px solid rgba(255, 255, 255, .85);
-      border-radius: 50%;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, .18);
-    }
     .role {
       margin-bottom: 1rem;
       font-size: clamp(1.15rem, 3vw, 1.5rem);
@@ -341,28 +331,21 @@
           </div>
         </div>
 
-        <aside aria-label="Profile summary">
-          <img
-            class="profile-picture"
-            src="profile.jpg"
-            alt="Portrait of Aminath Zahir"
-          >
-          <div class="profile-card">
-            <ul class="facts">
-              <li>
-                <strong>Role</strong>
-                Senior Lecturer
-              </li>
-              <li>
-                <strong>Organization</strong>
-                The Maldives National University
-              </li>
-              <li>
-                <strong>Professional Focus</strong>
-                Teaching, Research &amp; Academic Development
-              </li>
-            </ul>
-          </div>
+        <aside class="profile-card" aria-label="Profile summary">
+          <ul class="facts">
+            <li>
+              <strong>Role</strong>
+              Senior Lecturer
+            </li>
+            <li>
+              <strong>Organization</strong>
+              The Maldives National University
+            </li>
+            <li>
+              <strong>Professional Focus</strong>
+              Teaching, Research &amp; Academic Development
+            </li>
+          </ul>
         </aside>
       </div>
     </section>
